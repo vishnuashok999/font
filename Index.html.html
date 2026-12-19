@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FONT E — Discover Fonts</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #111;
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 7%;
+  border-bottom: 1px solid #333;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.logo span { color: #b7f36b; }
+
+nav a {
+  color: #aaa;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 14px;
+}
+
+.hero {
+  padding: 85px 7% 45px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 7vw, 85px);
+  letter-spacing: -5px;
+  line-height: 1.05;
+  max-width: 800px;
+}
+
+.hero h1 span { color: #b7f36b; }
+
+.hero p {
+  color: #999;
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.search {
+  margin-top: 35px;
+  max-width: 550px;
+}
+
+.search input {
+  width: 100%;
+  padding: 17px;
+  background: #222;
+  border: 1px solid #444;
+  color: white;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+.categories {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 20px 7%;
+}
+
+.categories button {
+  background: #222;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 30px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.categories button.active,
+.categories button:hover {
+  background: #b7f36b;
+  color: #111;
+  border-color: #b7f36b;
+}
+
+.section {
+  padding: 35px 7% 70px;
+}
+
+.section h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+.font-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.font-card {
+  background: #1d1d1d;
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 22px;
+  transition: .25s;
+}
+
+.font-card:hover {
+  border-color: #b7f36b;
+  transform: translateY(-4px);
+}
+
+.preview {
+  background: #eeeae2;
+  color: #171717;
+  height: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 65px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.font-card h3 {
+  font-size: 18px;
+  margin-bottom: 7px;
+}
+
+.font-card p {
+  color: #999;
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.download {
+  display: inline-block;
+  background: #b7f36b;
+  color: #111;
+  padding: 11px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+footer {
+  border-top: 1px solid #333;
+  padding: 30px 7%;
+  color: #888;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  header { padding: 20px 5%; }
+  nav a { margin-left: 12px; font-size: 12px; }
+  .hero { padding: 65px 5% 35px; }
+  .categories, .section { padding-left: 5%; padding-right: 5%; }
+  .hero h1 { letter-spacing: -2px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">FONT E<span>.</span></div>
+  <nav>
+    <a href="#fonts">Explore</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Find your next <span>typeface.</span></h1>
+  <p>Discover beautiful fonts for your creative projects.</p>
+
+  <div class="search">
+    <input
+      type="text"
+      id="search"
+      placeholder="Search fonts..."
+    >
+  </div>
+</section>
+
+<div class="categories">
+  <button class="active" data-category="All">All Fonts</button>
+  <button data-category="Serif">Serif</button>
+  <button data-category="Sans Serif">Sans Serif</button>
+  <button data-category="Script">Script</button>
+  <button data-category="Display">Display</button>
+</div>
+
+<section class="section" id="fonts">
+  <h2>Explore Fonts</h2>
+  <div class="font-grid" id="fontGrid"></div>
+</section>
+
+<footer id="about">
+  <div class="logo">FONT E<span>.</span></div>
+  <p style="margin-top:12px">
+    A creative space for typography lovers.
+  </p>
+  <p style="margin-top:20px">
+    © 2026 FONT E. All rights reserved.
+  </p>
+</footer>
+
+<script>
+const fonts = [
+  {name:"Playfair Display", category:"Serif",
+   file:"playfair-display.ttf", style:"Georgia"},
+  {name:"Montserrat", category:"Sans Serif",
+   file:"montserrat.ttf", style:"Arial"},
+  {name:"Lora", category:"Serif",
+   file:"lora.ttf", style:"Georgia"},
+  {name:"Poppins", category:"Sans Serif",
+   file:"poppins.ttf", style:"Arial"},
+  {name:"Dancing Script", category:"Script",
+   file:"dancing-script.ttf", style:"cursive"},
+  {name:"Bebas Neue", category:"Display",
+   file:"bebas-neue.ttf", style:"Impact"}
+];
+
+let selected = "All";
+
+function displayFonts() {
+  const search = document
+    .getElementById("search").value.toLowerCase();
+
+  const grid = document.getElementById("fontGrid");
+  grid.innerHTML = "";
+
+  const filtered = fonts.filter(font =>
+    font.name.toLowerCase().includes(search) &&
+    (selected === "All" || font.category === selected)
+  );
+
+  filtered.forEach(font => {
+    grid.innerHTML += `
+      <div class="font-card">
+        <div class="preview"
+          style="font-family:${font.style}">
+          Aa
+        </div>
+        <h3>${font.name}</h3>
+        <p>${font.category}</p>
+        <a class="download"
+          href="fonts/${font.file}"
+          download>
+          Download Font ↓
+        </a>
+      </div>
+    `;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = "<p>No fonts found.</p>";
+  }
+}
+
+document.getElementById("search")
+  .addEventListener("input", displayFonts);
+
+document.querySelectorAll(".categories button")
+  .forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelector(".categories .active")
+        ?.classList.remove("active");
+
+      button.classList.add("active");
+      selected = button.dataset.category;
+      displayFonts();
+    });
+  });
+
+displayFonts();
+</script>
+
+</body>
+</html>
